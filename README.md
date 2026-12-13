@@ -28,30 +28,30 @@ You also get a folder of linked notes (`docs/`) that you can open in [Obsidian](
 This repository is private, so sign in to GitHub first (`gh auth login`, once). Then one command:
 
 ```bash
-git clone https://github.com/YoussTech-Gn/idea-to-blueprint.git ~/.claude/skills/idea-to-blueprint
+git clone https://github.com/YoussTech-Gn/idea-to-production.git ~/.claude/skills/idea-to-production
 ```
 
 Restart Claude Code and type `/skills` to check it is listed.
 
 | Agent | One project | All projects |
 |---|---|---|
-| Claude Code | `.claude/skills/idea-to-blueprint` | `~/.claude/skills/idea-to-blueprint` |
-| Codex CLI | `.agents/skills/idea-to-blueprint` | `~/.agents/skills/idea-to-blueprint` |
-| Gemini CLI | `.gemini/skills/idea-to-blueprint` | `~/.gemini/skills/idea-to-blueprint` |
+| Claude Code | `.claude/skills/idea-to-production` | `~/.claude/skills/idea-to-production` |
+| Codex CLI | `.agents/skills/idea-to-production` | `~/.agents/skills/idea-to-production` |
+| Gemini CLI | `.gemini/skills/idea-to-production` | `~/.gemini/skills/idea-to-production` |
 
 Use the same `git clone` command with the folder from the table. To update later:
 
 ```bash
-git -C ~/.claude/skills/idea-to-blueprint pull
+git -C ~/.claude/skills/idea-to-production pull
 ```
 
 ## Use it
 
-Tell your agent: *"I have an idea for an app..."* The skill starts by itself, or you can call it by name: *"use idea-to-blueprint"*. It asks one question at a time and tells you how far along you are.
+Tell your agent: *"I have an idea for an app..."* The skill starts by itself, or you can call it by name: *"use idea-to-production"*. It asks one question at a time and tells you how far along you are.
 
 To make it impossible to skip, add this to your project's `AGENTS.md`:
 
-> Before writing code for any new app, product, or major feature, run the `idea-to-blueprint` skill and do not code until `docs/blueprint.md` is marked APPROVED.
+> Before writing code for any new app, product, or major feature, run the `idea-to-production` skill and do not code until `docs/blueprint.md` is marked APPROVED.
 
 ## The steps
 

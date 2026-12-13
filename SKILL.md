@@ -1,9 +1,9 @@
 ---
-name: idea-to-blueprint
+name: idea-to-production
 description: Use BEFORE writing any code whenever the user brings a new app, product, tool, or major feature idea, or says "I want to build", "I have an idea", "new project". Runs the pre-code process strong product teams follow (discovery, research, working backwards, risk testing, pre-mortem, scope, design, technical decisions), writes it as linked Obsidian-style notes in docs/, and after the user's explicit Go creates the task board for one or several coding agents. Do NOT use for bug fixes, small edits, or when docs/blueprint.md is already APPROVED (then use docs/AGENTS.md and the tasks).
 ---
 
-# Idea to Blueprint
+# Idea to Production
 
 Turn a raw idea into a reviewed blueprint, then into tasks several agents can work on without colliding. Until Go: think, research, analyze, discuss. Do not build.
 
