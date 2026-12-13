@@ -1,43 +1,28 @@
-# Install instructions (for the AI agent)
+# Install idea-to-production
 
-You are an AI coding agent and your user asked you to install this skill for yourself. Do these steps, then tell the user in plain words what you did. Keep your report short.
+1. Confirm the intended agent, preferred scope (one project or all projects), and that it supports file-based Agent Skills. Use a trusted Git checkout of this private repository. For HTTPS, Git needs credentials with read access. Signing in to the GitHub website alone does not configure terminal Git. Use the normal credential flow for your host and never paste credentials into chat. See [GitHub's CLI authentication guide](https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli).
+2. Clone into the selected skills directory with the folder name `idea-to-production`. Examples below use user scope. Use the agent's documented project scope if this is for one project. Quote the destination and use your shell's syntax for home directory paths.
 
-Skill repository: https://github.com/YoussTech-Gn/idea-to-production
+   | Agent | User-scope location |
+   |---|---|
+   | Claude Code | `~/.claude/skills/idea-to-production` |
+   | Codex CLI | `~/.agents/skills/idea-to-production` |
+   | Gemini CLI | `~/.gemini/skills/idea-to-production` |
+   | Cursor or another compatible tool | Verify the current skill discovery path in that tool's settings or documentation. |
 
-## 1. Put the skill in your own skills folder
+   ```sh
+   git clone https://github.com/YoussTech-Gn/idea-to-production.git <skill-directory>
+   ```
 
-Use the skills folder that belongs to you (the agent you are). The folder must be named `idea-to-production`.
+   Replace `<skill-directory>` with the actual destination. If it exists, first verify that it is the expected checkout. Check for local edits and stop if updating would overwrite them. For a clean expected checkout, update with `git -C <skill-directory> pull --ff-only`.
+3. Reload or restart as required by the tool and inspect its skill list or context. Confirm the skill is loaded from the intended location, particularly if multiple copies have the same name. Try invoking it explicitly on a sample idea in a disposable project without granting build or release permissions. Report the skill path and what you verified. If the tool or its settings require a manual step, identify that step.
 
-| If you are | Skills folder |
-|---|---|
-| Claude Code | `~/.claude/skills/idea-to-production` |
-| Codex CLI | `~/.agents/skills/idea-to-production` |
-| Gemini CLI | `~/.gemini/skills/idea-to-production` |
-| Another agent | The user-level skills folder in your own documentation |
+## Optional always-on reminder
 
-```bash
-git clone https://github.com/YoussTech-Gn/idea-to-production.git <your skills folder>
-```
+Skill installation and a persistent reminder are separate. Add or update the reminder only if the user wants it, at the narrowest scope they select. For user-wide CLI settings, the usual files are `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.gemini/GEMINI.md`. For Cursor or another tool with UI-managed rules, show the text and guide the user to the appropriate user or workspace rule setting unless the tool provides a supported way to edit it directly.
 
-If the folder already exists, run `git -C <your skills folder> pull` instead.
+- Copy the managed block from [`agent-rule.md`](agent-rule.md). Replace exactly one existing block delimited by the matching markers on update. Preserve all other instructions. If markers are missing, malformed, or duplicated, inspect before editing.
+- If upgrading a pre-marker install with the old heading, check whether it contains a customized rule. Replace the exact old block only when identifiable and the user requested the rule update. Present a diff when ownership is ambiguous. Avoid adding two rules with the same purpose.
+- Verify the active rule after reloading. Report whether it is active and how to remove it. To uninstall, remove the managed block only and uninstall or move the skill checkout through the agent's normal workflow.
 
-If the clone is refused because the repository is private, tell the user to sign in to GitHub on this machine (`gh auth login`) and stop. Never ask the user to paste a token into the chat.
-
-## 2. Make yourself start it automatically
-
-Add the text of `agent-rule.md` (it is inside the skill folder you just installed) to the end of your own global instruction file, so the user never has to call the skill by name.
-
-| If you are | Your global instruction file |
-|---|---|
-| Claude Code | `~/.claude/CLAUDE.md` |
-| Codex CLI | `~/.codex/AGENTS.md` |
-| Gemini CLI | `~/.gemini/GEMINI.md` |
-| Cursor or another agent | Show the user the text and tell them where to paste it (Cursor: Settings, Rules, User Rules) |
-
-Skip this step if the file already contains the heading "New ideas go through idea-to-production first". Do not change anything else in that file.
-
-## 3. Tell the user
-
-Say, in two or three simple sentences: where you installed the skill, which file you added the rule to, whether they need to restart you, and that from now on a new idea will start the skill by itself.
-
-Do not run the skill during installation.
+Location and context references: [Claude Code](https://code.claude.com/docs/en/skills), [Codex](https://developers.openai.com/codex/skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Cursor](https://prod.cursor.com/changelog/2-4).

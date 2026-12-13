@@ -1,66 +1,29 @@
 # idea-to-production
 
-**Think before you build.**
-
-Today, writing code is the cheap part. An AI agent can build a working app in under an hour. What is still expensive, and what companies actually pay for, is knowing **what** to build, **for whom**, and **why it will work**.
-
-This skill makes your AI agent think like a product builder first. When you tell it a new idea, it does **not** start coding. It asks the questions a strong product team would ask, one at a time, writes the answers down, and lets anyone code only after you say **"Go"**.
+An Agent Skill for deciding what to build, testing the riskiest assumption, and carrying the approved work through to a verified release.
 
 ## Install
 
-Copy this one line and send it to your agent (Claude Code, Codex, Gemini CLI, Cursor...):
+Ask your agent to install `https://github.com/YoussTech-Gn/idea-to-production` using [INSTALL.md](INSTALL.md), or follow that guide yourself. The repository is currently private. Git on your machine needs access. Installation can require a reload or a manual setting, depending on the agent.
 
-> Install the skill from https://github.com/YoussTech-Gn/idea-to-production by following the INSTALL.md file in that repository.
+Invoke the skill for a new product or high-impact feature. If you want a persistent reminder for every such idea, opt in through the installation guide.
 
-That is all. The agent puts the skill in its own folder and sets itself up to start it automatically on every new idea. You open no terminal.
+## How it works
 
-The repository is private for now, so you must be signed in to GitHub on your computer.
+| Step | What you get |
+|---|---|
+| **Understand** | A specific user, current workaround, measurable outcome, and a smaller set of justified requirements. |
+| **Test and decide** | A time-bounded test of the most consequential assumption, its observed result, and a recommendation. |
+| **Build and release** | An approved scope, resumable task handoff, and a separate release decision with evidence from the target environment. |
 
-## What it looks like
+If you propose an app for market sellers who track debts, the agent might suggest a manual trial first. It asks what repeated behavior would justify a real build. If the result is inconclusive, it can recommend waiting, changing the idea, or explicitly approving a limited experiment. Go approves the stated build scope. Publishing or deploying requires its own authorization.
 
-You say: *"I want an app for market sellers to track who owes them money."*
+For a project that moves forward, the decision record lives in `docs/blueprint.md`. Add linked evidence, decisions, and tasks where they help the team work. The Markdown notes can also be opened as an Obsidian vault. A solo developer can approve a handoff from one agent. Teams can coordinate tasks through shared Git state or a board.
 
-Instead of generating screens, the agent asks: who exactly is this for, how do they track debts today, what already exists, and, if it launched and failed, why? At the end it gives you an honest verdict: **Go**, **Pivot** (change the idea) or **Kill** (drop it). Dropping a bad idea after one afternoon is a win. Dropping it after a month of coding is a loss.
-
-You also get a folder of linked notes (`docs/`) that you can open in [Obsidian](https://obsidian.md) as a graph, and, after Go, a task board so several agents can work on the same project without colliding.
-
-## The steps
-
-| # | Step | The question it answers |
-|---|---|---|
-| 0 | Finish line | What does "done" look like, in numbers? |
-| 1 | Problem and user | Who hurts, and how much? |
-| 2 | Research | What exists, and why would people switch? |
-| 3 | Working backwards | If it launched, what would the announcement say? |
-| 4 | Four risks | Will they want it, understand it, can we build it, can it earn money? |
-| 5 | Pre-mortem | If it failed, why? |
-| 6 | Scope | What is the smallest version, and what do we NOT build? |
-| 7 | Design | What does the user see, before any code? |
-| 8 | Technical plan | Which tools and why? What are the milestones? |
-| 9 | Gate | Go, Pivot or Kill? |
-
-<details>
-<summary>See the notes as a graph in Obsidian</summary>
-
-Open the project's `docs/` folder as a vault, then open Graph View (Ctrl/Cmd+G). In the graph settings, under **Groups**, color `#status/done` (green), `#status/current` (yellow), `#status/pending` (gray), and one color per agent with `#owner/claude`, `#owner/codex`, `#owner/gemini`, `#owner/cursor`. Open a note's **Local graph** to see what breaks if you change your mind about it. The notes link with `[[double brackets]]`, so read them in Obsidian, not on GitHub.
-</details>
-
-<details>
-<summary>Install by hand, without asking your agent</summary>
-
-```bash
-git clone https://github.com/YoussTech-Gn/idea-to-production.git ~/.claude/skills/idea-to-production
-```
-
-Use `~/.agents/skills/` for Codex CLI or `~/.gemini/skills/` for Gemini CLI. To make it start by itself, add the text of `agent-rule.md` to your agent's global instruction file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`). To update later: `git -C <skill folder> pull`.
-</details>
-
-## Where the method comes from
-
-Amazon's Working Backwards (Bryar and Carr), Marty Cagan's four product risks, Gary Klein's pre-mortem (HBR, 2007), Michael Nygard's Architecture Decision Records.
+The [method notes](references/method-and-sources.md) explain how company practices informed this design and where their lessons stop transferring.
 
 ## License and ownership
 
 Copyright (c) 2026 Mouhamed Youssef. Released under the [MIT License with the Commons Clause](LICENSE).
 
-This work is mine. You can use it (including in your own business and products), change it, and share it for free. You cannot sell it or charge for it, and you must keep my name and the license notice. If you want something this does not allow, ask me first.
+You can use it (including in your own business and products), change it, and share it for free. You cannot sell it or charge for it, and you must keep the name and license notice. See the full license for terms.

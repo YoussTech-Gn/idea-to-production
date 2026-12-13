@@ -1,39 +1,39 @@
 ---
 type: hub
-status: DRAFT          # DRAFT | APPROVED | KILLED | PIVOTED
-tags: [hub]
+status: shaping
 ---
-# Blueprint: {Project name}
 
-**Status:** DRAFT | APPROVED ({date}) | KILLED | PIVOTED
-**Progress to finish line:** {n}%
+# Blueprint
 
-## Idea
-{one sentence}
+Use `shaping`, `testing`, `handoff_pending`, `building`, `release_ready`, `release_failed`, `released`, `pivoted`, or `stopped` in frontmatter. Status describes observed progress. Keep approvals and evidence in the sections below. For a revised hypothesis, record the pivot and return to `shaping` or `testing` as appropriate.
 
-## Finish line (measurable)
-- [ ] {criterion 1}
-- [ ] {criterion 2}
+## Understand
 
-## Phases
-| Phase | Note | Status |
-|---|---|---|
-| 0 Idea and finish line | [[00-idea]] | current |
-| 1 Problem and user | [[01-problem]] | pending |
-| 2 Research | [[02-research]] | pending |
-| 3 Working backwards | [[03-working-backwards]] | pending |
-| 4 Four risks | [[04-risks]] | pending |
-| 5 Pre-mortem | [[05-premortem]] | pending |
-| 6 Scope | [[06-scope]] | pending |
-| 7 Design | [[07-design]] | pending |
-| 8 Tech plan | [[08-tech-plan]] | pending |
-| 9 Gate | [[09-gate]] | pending |
+- User and current workaround
+- Problem and evidence
+- Outcome, metric, and how to observe it
+- Alternatives and assumptions that could change the choice
 
-## Riskiest assumptions
-1. {link to the risk note}
+## Test and decide
 
-## Gate decision
-- Recommendation:
-- Still unproven:
-- User decision: Go | Pivot | Kill
-- Date:
+- Key uncertainty and evidence link
+- Result, limitations, and recommendation
+- User decision, date, and message reference or faithful summary
+- Approved scope and out-of-scope items
+- Accepted residual risks. For a bounded experiment, include budget or time limit, stop condition, and review date
+
+## Handoff and build
+
+- [ ] Root `AGENTS.md` links here and keeps existing instructions
+- [ ] Current milestone outcome and task links exist
+- [ ] Owners, dependency state, and acceptance checks are recorded
+- Milestones and demonstrated results
+
+## Release
+
+- Candidate and target environment
+- Release record, authorization and its scope, deployment result, and follow-up metric
+
+## Prior decisions and releases
+
+- Dated decisions and release links for earlier scopes, with their evidence and observed outcomes
