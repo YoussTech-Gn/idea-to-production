@@ -1,31 +1,9 @@
-# AGENTS.md
+# Idea-to-production project workflow
 
-Single source of instructions for every coding agent on this repo. `CLAUDE.md` and `GEMINI.md` contain only `@AGENTS.md`.
+Integrate this section into the root `AGENTS.md` and preserve all existing instructions. Tool-specific context files can import or point to it when the installed tools support that behavior. Preserve any other content already in those files.
 
-## Before you do anything
-1. Read `docs/blueprint.md`. If its status is not `APPROVED`, write no code.
-2. Read your task in `docs/tasks/T-NNN.md` and the ADRs and risks it links to.
-3. If something in the task contradicts the blueprint, stop and ask the user. Do not decide scope yourself.
-
-## Who owns what (filled from the user's answer, not guessed)
-| Agent | Area | Branch / worktree |
-|---|---|---|
-| {claude} | {e.g. backend} | {agent/claude} |
-| {codex} | {e.g. tests} | {agent/codex} |
-| {gemini} | {e.g. docs} | {agent/gemini} |
-| {cursor} | {e.g. UI} | {agent/cursor} |
-
-## Working rules
-- One task, one owner, one branch. Touch only the files your task lists.
-- Start a task only when everything in its `depends_on` is `done`.
-- Status flow: `todo -> doing -> review -> done`. `blocked` always states the reason.
-- When finished: fill the task's Handoff section (Done, Changed files, Open questions), set `status: review`, update the tags, and stop.
-- Review a task you did not write. Never review your own.
-- Keep the note links valid: every new note has at least two `[[links]]`, one to a different type.
-- Never delete notes. Changed decisions get a new ADR that supersedes the old one.
-
-## Project facts
-- Stack: {from the tech plan}
-- Run: {command}
-- Test: {command}
-- Finish line: {copy from blueprint}
+- Read [the project blueprint](docs/blueprint.md) and your assigned task. Verify the explicit approval and current scope before product changes. If the decision or handoff is missing, load `idea-to-production` and resume at the missing step.
+- Stay within the task's approved boundary. Wait until dependencies are accepted on the shared integration branch or board and present on your task's base.
+- Record verification evidence and hand off in `review`. A different agent can review when available. With a single coding agent, the user can accept the change from the recorded evidence. Keep the task in `review` if required review is unavailable. Record `done` on the shared branch or board only after acceptance.
+- Surface scope changes for approval and record the reason. Use a new ADR to supersede an accepted decision when needed.
+- Release requires authorization for the candidate and target environment, with observed post-release verification.

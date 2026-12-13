@@ -1,116 +1,64 @@
 ---
 name: idea-to-production
-description: Use BEFORE writing any code whenever the user brings a new app, product, tool, or major feature idea, or says "I want to build", "I have an idea", "new project". Runs the pre-code process strong product teams follow (discovery, research, working backwards, risk testing, pre-mortem, scope, design, technical decisions), writes it as linked Obsidian-style notes in docs/, and after the user's explicit Go creates the task board for one or several coding agents. Do NOT use for bug fixes, small edits, or when docs/blueprint.md is already APPROVED (then use docs/AGENTS.md and the tasks).
+description: Guide a new app, product, tool, or high-impact feature from discovery to an evidence-based build decision and a verified release. Use before implementation for substantial new ideas, or to resume a project already using its blueprint. Skip routine fixes, small edits, and standalone questions.
 ---
 
 # Idea to Production
 
-Turn a raw idea into a reviewed blueprint, then into tasks several agents can work on without colliding. Until Go: think, research, analyze, discuss. Do not build.
+Work in the user's language. Ask the most consequential unanswered question first. Explain material choices in terms of the evidence, downside, and cheapest way to learn. Base progress on recorded outcomes and show the next decision.
 
-## Hard rule
+## Permissions and record
 
-No code, scaffolding, package installs, or project init until Phase 9 passes with the user's explicit "Go".
-Why: a mistake caught in discovery costs minutes; the same mistake caught after building costs weeks.
-One exception: a disposable feasibility spike, only if the user agrees, in `spikes/`, labeled throwaway, never reused.
+- Product code, scaffolding, dependency installation, and project init require explicit user approval for a build that qualifies under Test and decide. A narrowly scoped feasibility spike before that approval still requires separate user consent. Keep it disposable in `spikes/` or a separate sandbox, with a time limit and a question to answer. Keep it out of the product and release.
+- Compare the requested scope with the approved scope on every resume. Renew approval for material changes to the target user, core outcome, scope, cost, or risk commitments. Routine fixes and small edits follow the project's normal workflow.
+- For an active planning or delivery engagement, use `docs/blueprint.md` as the durable record ([template](references/blueprint-template.md)). Keep status in its frontmatter. Add linked Markdown notes only where they improve decisions or handoff. See [note templates](references/note-templates.md) when adding evidence, tasks, or a release record. A standalone assessment can stay in chat.
+- Before resuming, read the blueprint and inspect the recorded decision, scope, evidence, and actual artifacts. A legacy `DRAFT` continues from the unanswered decision. A legacy `APPROVED` label alone supplies neither approval evidence nor a completed handoff. Honor a recorded explicit Go when its approved scope is clear. Ask if the approval or scope is ambiguous. Preserve old notes and migrate only the active record when work resumes.
+- For a new high-impact feature in a project with an existing blueprint, open a new discovery cycle for that scope. Keep the earlier build and release decisions in a dated history section or linked record. Update the blueprint's current scope and status once the new cycle starts. An earlier feature's Go never applies to a new scope, even if the product is already live.
 
-## How to behave
+## Select from the ten-point checklist
 
-- Talk in the user's language. Explain simply, as to a smart 12-year-old. Concrete example first, then the explanation.
-- No flattery. Judge the idea critically. "Pivot" and "Kill" are legitimate outcomes.
-- Label every claim about users, market, competitors, costs as `[FACT: source]` or `[ASSUMPTION]`. Never invent numbers.
-- Use web search for anything about the current state of the world. Cite sources.
-- Ask ONE question at a time: the most important unknown right now.
-- Report progress against the finish line (Phase 0), e.g. "Phase 3 of 9, about 30% of the way to Go/No-Go".
-- Close every phase with: **Decided**, **Why** (the engineering reason), **Challenge** (one hard question for the user).
-- Scale depth to the idea. A small idea gets short phases, never skipped phases.
-- If `docs/blueprint.md` exists, read it and resume at the first phase whose status is not `done`.
+The three sections below organize the work. Keep these ten original checks available for every idea, and choose the depth and artifacts for the project. Make a brief recommendation based on the cost of rework, reversibility, unknowns, and coordination needs. Tell the user which checks deserve attention and why. They can ask for a full review or for more depth on any check. A simple idea can combine related checks in one conversation or note. Defer a check when it cannot change the current decision, and say when it matters again if the risk is material. Revisit the selection when the scope or evidence changes.
 
-## The notes (this is what makes the graph)
+| Check | Use it to decide |
+|---|---|
+| 0. Intake and finish line | What does success look like, and how will we know? |
+| 1. Problem and user | Who has the problem, and what do they do today? |
+| 2. Research | Which alternatives, constraints, and current facts could change the choice? |
+| 3. Working Backwards | Would a short customer-facing promise or PRFAQ clarify what users gain? |
+| 4. Four risks | Which of value, usability, feasibility, and business viability needs evidence now? |
+| 5. Pre-mortem | Which plausible failure would materially change scope, safeguards, or timing? |
+| 6. Scope | What must the first version deliver, and what can wait? |
+| 7. Design | Which user flows or states need a sketch, prototype, or user test? |
+| 8. Technical and build plan | Which technical choices, dependencies, and milestones need agreement before building? |
+| 9. Go, Pivot, or Kill | Do the evidence and scope support an explicit build decision? |
 
-Everything lives in `docs/` as Markdown notes the user opens as an Obsidian vault. Each note is one node. Templates: `references/note-templates.md`, `references/blueprint-template.md`, `references/adr-template.md`.
+Always capture the user, problem, success criterion, pivotal risk evidence when applicable, first scope, and explicit build decision. The handoff and release requirements below still apply. A simple offline multiple-choice game might need a brief user and outcome statement, a test with a handful of questions, and a small build scope. For a multiplayer version with accounts or prizes, deepen alternative research, design, feasibility, and the pre-mortem where they can change the decision.
 
-Layout:
-```
-docs/blueprint.md            hub: finish line, status table, links to every phase
-docs/00-idea.md ... 09-gate.md   one note per phase
-docs/risks/R-value.md ...        one note per risk (R-value, R-usability, R-feasibility, R-viability)
-docs/premortem/F-01.md ...       one note per failure reason
-docs/adr/ADR-0001-title.md       one note per technical decision
-docs/tasks/T-001.md ...          one note per task (after Go)
-```
+## 1. Understand
 
-Rules:
-1. **Frontmatter on every note**: `type`, `status`, `phase`, and `tags` containing `status/<value>` (and `owner/<agent>` on tasks). Phase notes: status `pending | current | done`. Set a phase `current` when it starts, `done` when its exit is met, and update the hub table in the same step.
-2. **Link rule**: every note except `00-idea` has at least two `[[wikilinks]]`, and at least one is to a note of a different type. Required cross-links: each risk links to the failure reasons, ADRs or scope items that deal with it; each failure links to the prevention (ADR, scope item or task); each ADR links to the risks it handles; each task links to its ADR, its risk and its milestone. Note names are unique, so wikilinks resolve.
-3. **Orphan check before the Gate**: list notes with fewer than two links and fix them. A chain of phases with no cross-links is a failed blueprint, because the value is in the web.
-4. **Never delete notes.** Accepted ADRs are append-only; a changed decision gets a new ADR that supersedes the old one.
+- State the user, their current workaround, the problem and its cost or frequency, and a measurable outcome. Separate observed evidence from assumptions. Link dated sources for current external claims and label limitations. A competitor page can confirm an offering. Adoption and willingness to switch need their own evidence.
+- Compare plausible approaches to the same outcome. Include the current workaround and a simpler or manual option where relevant. For each major requirement, ask what outcome or constraint justifies it. Remove anything without a reason to be in the first scope. Preserve applicable privacy, safety, and regulatory requirements.
+- Scale the work to reversibility, cost, and uncertainty. Keep a short brief for cheap, reversible decisions. Add a short customer-facing PRFAQ, a pre-mortem, or deeper alternatives research when it can change the decision. For background on these choices, see [method and sources](references/method-and-sources.md).
 
-## Phases
+## 2. Test and decide
 
-### 0. Intake and finish line
-Restate the idea in one sentence and confirm. Define the finish line as measurable "done" criteria (e.g. "10 real users completed the main task").
-Exit: one-sentence idea + written finish line.
+- Rank value, usability, feasibility, and business viability. Start with the uncertainty most likely to invalidate the idea or force expensive rework. Choose the cheapest discriminating test, such as observing the current workflow, a manual trial, a low-fidelity prototype, or a consented feasibility spike.
+- Before the test, record the assumption, method, metric, threshold, time or cost limit, and what to do if the result is weak. Then record what actually happened, with source, conditions, and limitations. Distinguish met, missed, inconclusive, and unrun. Treat small-sample signals within the limits of the test. A plan, a polished prototype, or a research summary supplies no test result by itself.
+- Recommend `Go`, `Pivot`, or `Kill` once the evidence supports it. If pivotal evidence is unrun, inconclusive, or below threshold, keep the decision on hold or suggest a pivot/stop. If the user chooses to accept an essential uncertainty, seek explicit approval for a bounded experiment with approved scope, budget, stop condition, and review date before writing experiment code. If a threshold was missed, require a revised hypothesis and test before recommending full build.
+- Full-build approval unlocks product work when the recorded evidence meets the criteria for the pivotal assumptions in that scope. For low-risk work without a pivotal assumption, record why. An instruction to proceed despite missing or adverse pivotal evidence can authorize only a separately agreed bounded experiment. For ordinary residual risks, record what the user accepts and how to detect or reverse a bad outcome.
+- For a build decision, agree the smallest working journey, out-of-scope items, acceptance checks, and any material architectural trade-offs. Use an [ADR](references/adr-template.md) only for consequential choices. Record the user's explicit decision, date, approved scope, evidence, and accepted residual risks. Record a pivot's new hypothesis and revisit the relevant tests. Record a kill and stop.
 
-### 1. Problem and user
-One specific kind of person, the pain, how they cope today, how often, what it costs them.
-Exit: problem statement + evidence list, assumptions marked.
+## 3. Build and release
 
-### 2. Research
-Web search: existing products, why users would or would not switch, pricing benchmarks, platform and legal rules (app stores, payments, personal data).
-Exit: comparison table with sources + one line on why this, why now.
+### Prepare or resume the handoff
 
-### 3. Working backwards
-Write the future press release (one page, customer's view, as if launched, benefits first), then a hard FAQ: customer questions and internal ones (cost, risks, why it could fail). If you cannot write a compelling release, go back to Phase 1.
-Exit: PR + FAQ.
+- Go authorizes preparation and execution of its approved build scope. A bounded experiment authorizes only its recorded scope. Keep the workflow `handoff_pending` until root `AGENTS.md` is linked to the blueprint, the current milestone has actionable task notes, and owners and acceptance checks are present. Preserve existing project instructions and append or integrate only the missing guidance from the [AGENTS template](references/AGENTS-template.md). Add tool-specific imports only when needed and supported by that tool.
+- On interruption, re-read the approval and reconcile actual artifacts before coding. Create only missing items, preserve existing identifiers and completed work, and verify the checklist before advancing to `building`. Never infer completed setup from a status label. For legacy projects, retain relevant evidence and check unresolved pivotal assumptions before resuming product work. A return from a bounded experiment requires a new full-scope Go to continue into product delivery.
+- Give each task one owner, explicit files or boundaries, dependencies, and a verification method. In multi-agent work assign parallel tasks only when they can proceed independently and have clear ownership. Use separate branches or worktrees where useful. Record status in the shared integration branch or agreed board, and start a dependent task only once the prerequisite is accepted there and its changes are available on that task's base.
+- Review against acceptance checks before marking a task `done`. Use a different reviewer when available. With one coding agent, the user can accept the change after seeing the verification evidence. If required review is unavailable, keep the task in `review` and say who is needed. At each milestone, demonstrate its outcome and plan the next approved milestone as needed.
 
-### 4. The four risks
-One note per risk, rated High/Medium/Low with evidence and the cheapest test:
-- **Value**: will people choose it over what they use now?
-- **Usability**: can they figure it out?
-- **Feasibility**: can we build it with our skills, time, budget?
-- **Viability**: does it work as a business (money, legal, support, distribution)?
+### Decide release readiness separately
 
-Value and viability can often be tested without building (conversations, a spreadsheet, a landing page); usability and feasibility usually need a rough prototype. For AI-based ideas also check data availability, cost per AI call, and what happens when the AI is wrong.
-Exit: the 1 to 3 riskiest assumptions, each with a test and a pass/fail threshold written BEFORE the test.
-
-### 5. Pre-mortem
-"It is 6 months from now and the launch failed completely. Why?" One note per failure, specific ("never found where our users hang out", not "bad marketing"). Do it yourself first, then ask the user for theirs. Run it before scope is locked.
-Exit: top 5 failures, each with a prevention linked.
-
-### 6. Scope
-One core user journey, MVP list, explicit NOT-building list. If it does not serve the finish line, it is out.
-Exit: scope agreed by the user.
-
-### 7. Design before code
-User flow, screen list, low-fidelity wireframes (text sketches fine), all states (empty, loading, error), key copy. Ask the user to show the flow to a few real people and report what confused them.
-Exit: flow approved.
-
-### 8. Technical plan and build plan
-Architecture in plain words, stack with reasons tied to the user's skills and finish line, data model, third-party services and costs, security and privacy basics. One ADR per significant decision (framework, database, auth, hosting, build vs buy): context, options, decision, consequences including negatives. Then milestones that each end with something demonstrable, tests per milestone, percentage toward the finish line.
-Exit: tech plan + ADRs + milestones.
-
-### 9. Gate: Go, Pivot, or Kill
-Summarize idea, evidence, what is still unproven, top risks, scope, plan. Run the orphan check. Give an honest recommendation and ask the user for an explicit decision. Only "Go" unlocks code.
-On Go: set `blueprint.md` status to `APPROVED` with the date, then run "After Go" below.
-
-## After Go: several agents, one source of truth
-
-The user may work with several coding agents (for example Claude Code, Codex, Gemini CLI, Cursor). They do not see each other, so coordination happens through files and git, never through chat.
-
-1. **One instruction file.** Create `AGENTS.md` at the repo root from `references/AGENTS-template.md`. `CLAUDE.md` and `GEMINI.md` contain one line importing it (`@AGENTS.md`); Cursor reads `AGENTS.md` or a rule that points to it. Check each tool's current docs, because this changes between versions.
-2. **Ask who owns what.** Ask the user which agents they use and which area each owns (for example backend, UI, tests, docs). Do not assume an agent's strengths; record the user's choice in `AGENTS.md`.
-3. **Tasks as notes.** Break Milestone 1 into `docs/tasks/T-NNN.md` (template in `references/note-templates.md`): one owner, `depends_on`, links to ADR and risk, a "How to verify" line. Tag `owner/<agent>` so the graph can be colored per agent.
-4. **No collisions.** One task, one owner, one branch (a git worktree per agent works well). Split by area, not by step. Nobody edits files outside their task's list. A task starts only when everything in `depends_on` is `done`.
-5. **Handoff.** When an agent finishes, it fills the task's Done / Changed files / Open questions / How to verify, sets `status: review`, and stops.
-6. **Cross-review.** A different agent than the author reviews (a model tends to miss its own blind spots). Flow: `todo → doing → review → done`; `blocked` always names the reason.
-7. **The user is the merge gate.** Agents never change scope. A scope change means a new ADR or a Pivot note, and a question to the user.
-8. Update the hub's percentage toward the finish line after each completed task.
-
-## Anti-patterns
-
-- Padding the blueprint with documents nobody reads.
-- Confusing project risk (schedule, budget) with product risk (nobody wants it).
-- Letting enthusiasm replace evidence. The press release is a thinking tool, not marketing.
-- Notes with no cross-links, which turn the graph into a straight chain.
-- Starting to code "just to see" before the Gate.
-- Two agents editing the same files, or agents deciding scope on their own.
+- For a release candidate, record the target, candidate version, scope, acceptance results, a smoke check, how to detect regressions, rollback or recovery steps, and the responsible person. Add staged rollout, migrations, restore drills, or operational checks when the changes warrant them. Recheck the actual candidate if it changes.
+- Mark `release_ready` only after verifying the readiness checks for that exact candidate and target. Deploy or publish only when both readiness and explicit authorization are recorded for that candidate and target. A request such as “push it live” can authorize an already identified candidate and target. Clarify either one if ambiguous. A prior Go to build or to run a bounded experiment does not authorize a production release.
+- Mark `released` only after the release is observed in the intended environment and the post-release check passes. Record the deployed version and outcome. If verification fails, record `release_failed`, disclose the result, and use the agreed recovery path within authorized permissions. Recheck readiness before retrying. Review the original outcome metric after launch before expanding the scope.

@@ -1,107 +1,53 @@
-# Note templates
+# Supporting notes
 
-Every note starts with frontmatter. `tags` mirror `status` so Obsidian's Graph View can color by status (and by owner for tasks). Names are unique so `[[wikilinks]]` resolve.
+Add a standalone note when another decision or person needs to refer to it. Use unique names. When handing off, check that required links actually resolve to the intended notes or files. A short project can keep the same information in its blueprint.
 
-## Phase note (`docs/NN-name.md`)
-
-```markdown
----
-type: phase
-phase: 4
-status: pending        # pending | current | done
-tags: [status/pending]
----
-# 04 Risks
-
-## Content
-{what this phase produced}
-
-## Exit condition
-- [ ] {criterion from SKILL.md}
-
-## Links
-- Next: [[05-premortem]]
-- Handled by: [[R-value]], [[R-usability]], [[R-feasibility]], [[R-viability]]
-
-## Decided / Why / Challenge
-- Decided:
-- Why:
-- Challenge:
-```
-
-## Risk note (`docs/risks/R-value.md`)
+## Experiment or evidence note (`docs/evidence/E-001.md`)
 
 ```markdown
 ---
-type: risk
-phase: 4
-status: pending        # pending | tested | closed
-tags: [status/pending, risk]
-rating: High           # High | Medium | Low
+type: evidence
+status: planned
 ---
-# R-value: will people choose it over what they use now?
+# E-001 — Question under test
 
-- Evidence: {[FACT: source] or [ASSUMPTION]}
-- Cheapest test:
-- Pass/fail threshold (written before the test):
-- Result:
-
-## Links (at least one failure, ADR or scope item)
-- Could cause: [[F-01]]
-- Handled by: [[ADR-0001-example]]
-- Phase: [[04-risks]]
+- Risk and falsifiable assumption
+- Method, participants or conditions, and source
+- Metric, threshold, and limit set before testing
+- Decision for met, missed, or inconclusive results
+- Observed result, date, limitations, and link to source
+- Effect on the decision
+- Related: [[blueprint]]
 ```
 
-## Failure note (`docs/premortem/F-01.md`)
+Update status to `met`, `missed`, `inconclusive`, or `unrun` when recording the outcome. Use links to an actual ADR or failure note where useful.
 
-```markdown
----
-type: failure
-phase: 5
-status: open           # open | prevented
-tags: [status/open, failure]
----
-# F-01: {specific reason it failed}
-
-- Why it is likely:
-- Prevention action:
-
-## Links
-- Comes from risk: [[R-value]]
-- Prevented by: [[ADR-0001-example]] or [[T-001]] or [[06-scope]]
-- Phase: [[05-premortem]]
-```
-
-## Task note (`docs/tasks/T-001.md`)
+## Task (`docs/tasks/T-001.md`)
 
 ```markdown
 ---
 type: task
-phase: build
-status: todo           # todo | doing | review | done | blocked
-owner: codex           # claude | codex | gemini | cursor | human
-tags: [status/todo, owner/codex]
-depends_on: []         # e.g. [T-000]
-milestone: M1
+status: todo
+owner: unassigned
+depends_on: []
 ---
-# T-001: {one outcome, one sentence}
+# T-001 — One verifiable outcome
 
-## Scope
-- Files this task may touch:
-- Out of scope:
-
-## Links
-- Decision: [[ADR-0001-example]]
-- Risk it reduces: [[R-feasibility]]
-- Milestone: [[08-tech-plan]]
-
-## How to verify
-{a command or a visible result}
-
-## Handoff (filled by the owner when done)
-- Done:
-- Changed files:
-- Open questions:
-- Reviewer (a different agent):
-- Blocked reason (only if blocked):
+- Milestone and purpose: [[blueprint]]
+- Allowed files or boundary, and out of scope
+- Acceptance checks and how to verify
+- Evidence, decisions, or risks relevant to this task
+- Handoff: changes, evidence, and open questions
+- Reviewer and acceptance outcome
 ```
+
+Use `todo`, `doing`, `review`, `done`, or `blocked`. Name the blocker when blocked. Replace `unassigned` before the task is ready. Dependency IDs refer to tasks that exist. Use the project's shared integration branch or board for accepted status.
+
+## Release record (`docs/releases/<version>.md` or in the blueprint)
+
+- Candidate version, target environment, and intended rollout
+- Acceptance evidence and smoke check
+- Monitoring signal, response criteria, and responsible person
+- Rollback or recovery plan and verification when warranted
+- Release authorization, date, candidate, and target
+- Observed deployed version, post-release result, and follow-up metric
