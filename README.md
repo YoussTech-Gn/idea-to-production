@@ -49,9 +49,27 @@ git -C ~/.claude/skills/idea-to-production pull
 
 Tell your agent: *"I have an idea for an app..."* The skill starts by itself, or you can call it by name: *"use idea-to-production"*. It asks one question at a time and tells you how far along you are.
 
-To make it impossible to skip, add this to your project's `AGENTS.md`:
+If you would rather not call it by name every time, see the next section.
 
-> Before writing code for any new app, product, or major feature, run the `idea-to-production` skill and do not code until `docs/blueprint.md` is marked APPROVED.
+## Never forget to start it
+
+You should not have to type a command every time. Give your agent a standing rule instead. The rule is in [`agent-rule.md`](agent-rule.md): it tells the agent to start the skill by itself whenever you bring a new idea, and to follow the task board once you have said Go.
+
+Install it once for all your projects. The commands assume you cloned the skill into `~/.claude/skills`; if you cloned it elsewhere, change that path. Run only the lines for the agents you use, and only once each, because each command adds to the end of the file:
+
+```bash
+mkdir -p ~/.claude && cat ~/.claude/skills/idea-to-production/agent-rule.md >> ~/.claude/CLAUDE.md
+```
+
+```bash
+mkdir -p ~/.codex && cat ~/.claude/skills/idea-to-production/agent-rule.md >> ~/.codex/AGENTS.md
+```
+
+```bash
+mkdir -p ~/.gemini && cat ~/.claude/skills/idea-to-production/agent-rule.md >> ~/.gemini/GEMINI.md
+```
+
+For Cursor, paste the contents of `agent-rule.md` into Settings, Rules, User Rules. Tool file locations change between versions, so check your agent's docs if a rule does not seem to load. For one project only, paste it into that project's `AGENTS.md` instead.
 
 ## The steps
 
