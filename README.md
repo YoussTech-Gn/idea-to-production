@@ -1,12 +1,14 @@
 # idea-to-production
 
-An Agent Skill for deciding what to build, testing the riskiest assumption, and carrying the approved work through to a verified release.
+Bring an idea to your AI agent. It helps you figure out what is worth building and try the smallest useful test before you spend time on code.
 
 ## Install
 
-Ask your agent to install `https://github.com/YoussTech-Gn/idea-to-production` using [INSTALL.md](INSTALL.md), or follow that guide yourself. The repository is currently private. Git on your machine needs access. Installation can require a reload or a manual setting, depending on the agent.
+Paste this into the agent you already use:
 
-Invoke the skill for a new product or high-impact feature. If you want a persistent reminder for every such idea, opt in through the installation guide.
+> Install or load idea-to-production for me from https://github.com/YoussTech-Gn/idea-to-production. Follow INSTALL.md and tell me when I can use it.
+
+Your agent checks what it can do in its current environment, on your computer or in the cloud. It installs the skill when supported or loads it for the current chat if it can read the files. The repository is private. If the agent cannot open it, use your platform's GitHub connection or give it a copy you have permission to share. [Installation guide](INSTALL.md)
 
 ## How it works
 
@@ -16,9 +18,13 @@ Invoke the skill for a new product or high-impact feature. If you want a persist
 | **Test and decide** | A time-bounded test of the most consequential assumption, its observed result, and a recommendation. |
 | **Build and release** | An approved scope, resumable task handoff, and a separate release decision with evidence from the target environment. |
 
-The original [ten-point checklist](SKILL.md#select-from-the-ten-point-checklist) stays available. The agent suggests which checks deserve depth and explains why. For a small idea, it can group checks and defer work that cannot affect the current decision. For a costly or hard-to-reverse idea, it can use the full checklist. You can ask for a full review or extra depth on any point. Evidence, explicit approval to build, and separate authorization to launch still apply.
+The agent picks the useful checks from the [ten-point checklist](SKILL.md#select-from-the-ten-point-checklist) and explains why. You can ask for the full checklist at any time. You decide whether to build and, later, whether to launch.
 
-If you propose an app for market sellers who track debts, the agent might suggest a manual trial first. It asks what repeated behavior would justify a real build. If the result is inconclusive, it can recommend waiting, changing the idea, or explicitly approving a limited experiment. Go approves the stated build scope. Publishing or deploying requires its own authorization.
+Once it is loaded, try this:
+
+> Use idea-to-production. I want to make a multiple-choice quiz game.
+
+It might ask who will play, then suggest trying one round with a few people. If the round works, it helps you decide what to build first. If people lose interest, you can change the idea before building the rest.
 
 For a project that moves forward, the decision record lives in `docs/blueprint.md`. Add linked evidence, decisions, and tasks where they help the team work. The Markdown notes can also be opened as an Obsidian vault. A solo developer can approve a handoff from one agent. Teams can coordinate tasks through shared Git state or a board.
 
