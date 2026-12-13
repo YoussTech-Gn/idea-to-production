@@ -1,6 +1,6 @@
 # idea-to-production
 
-Bring an idea to your AI agent. It helps you figure out what is worth building and try the smallest useful test before you spend time on code.
+AI can help you write code quickly. The hard part is knowing what to build and why. This skill helps you organize your idea, make a plan with your agent, and run a small test to see if the idea holds up. Once you have enough evidence, you can decide what to build and start coding.
 
 ## Install
 
