@@ -84,6 +84,12 @@ Amazon's Working Backwards (Bryar and Carr), Marty Cagan's four product risks, G
 
 ## License and ownership
 
-Copyright (c) 2026 Mouhamed Youssef. Released under the [MIT License](LICENSE).
+Copyright (c) 2026 Mouhamed Youssef. Released under the [MIT License with the Commons Clause](LICENSE).
 
-In plain words: this work is mine. You are free to use it, change it and share it, but you must keep my name and the copyright notice with it. You cannot present it as your own.
+In plain words: this work is mine.
+
+- **You can** use it, including inside your own business and your own products, change it, and share it for free.
+- **You cannot** sell it, resell it, or charge people for it (or for a copy, a hosted version, or a paid course or service whose value is mostly this skill).
+- **You must** keep my name and the license notice with it, and you cannot present it as your own.
+
+If you want to do something this does not allow, ask me first.
