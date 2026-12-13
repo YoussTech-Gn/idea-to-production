@@ -17,7 +17,7 @@ Work in the user's language. Ask the most consequential unanswered question firs
 
 ## Select from the ten-point checklist
 
-The three sections below organize the work. Keep these ten original checks available for every idea, and choose the depth and artifacts for the project. Make a brief recommendation based on the cost of rework, reversibility, unknowns, and coordination needs. Tell the user which checks deserve attention and why. They can ask for a full review or for more depth on any check. A simple idea can combine related checks in one conversation or note. Defer a check when it cannot change the current decision, and say when it matters again if the risk is material. Revisit the selection when the scope or evidence changes.
+The three sections below organize the work. Keep these ten original checks available for every idea, and choose the depth and artifacts for the project. Start with the highest-value check using what the user has already told you. Choose a sensible default without asking them to select a planning path first. Explain briefly why a check matters when it affects their next decision. The user can ask for a full review or more depth on any check. A simple idea can combine related checks in one conversation or note. Defer a check when it cannot change the current decision, and say when it matters again if the risk is material. Revisit the selection when the scope or evidence changes.
 
 | Check | Use it to decide |
 |---|---|
