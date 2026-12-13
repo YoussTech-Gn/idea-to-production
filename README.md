@@ -16,6 +16,8 @@ Invoke the skill for a new product or high-impact feature. If you want a persist
 | **Test and decide** | A time-bounded test of the most consequential assumption, its observed result, and a recommendation. |
 | **Build and release** | An approved scope, resumable task handoff, and a separate release decision with evidence from the target environment. |
 
+The original [ten-point checklist](SKILL.md#select-from-the-ten-point-checklist) stays available. The agent suggests which checks deserve depth and explains why. For a small idea, it can group checks and defer work that cannot affect the current decision. For a costly or hard-to-reverse idea, it can use the full checklist. You can ask for a full review or extra depth on any point. Evidence, explicit approval to build, and separate authorization to launch still apply.
+
 If you propose an app for market sellers who track debts, the agent might suggest a manual trial first. It asks what repeated behavior would justify a real build. If the result is inconclusive, it can recommend waiting, changing the idea, or explicitly approving a limited experiment. Go approves the stated build scope. Publishing or deploying requires its own authorization.
 
 For a project that moves forward, the decision record lives in `docs/blueprint.md`. Add linked evidence, decisions, and tasks where they help the team work. The Markdown notes can also be opened as an Obsidian vault. A solo developer can approve a handoff from one agent. Teams can coordinate tasks through shared Git state or a board.

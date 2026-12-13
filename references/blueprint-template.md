@@ -13,6 +13,7 @@ Use `shaping`, `testing`, `handoff_pending`, `building`, `release_ready`, `relea
 - Problem and evidence
 - Outcome, metric, and how to observe it
 - Alternatives and assumptions that could change the choice
+- Selected checks and why. Record material deferred checks and what would bring them back
 
 ## Test and decide
 

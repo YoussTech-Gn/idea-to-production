@@ -15,6 +15,25 @@ Work in the user's language. Ask the most consequential unanswered question firs
 - Before resuming, read the blueprint and inspect the recorded decision, scope, evidence, and actual artifacts. A legacy `DRAFT` continues from the unanswered decision. A legacy `APPROVED` label alone supplies neither approval evidence nor a completed handoff. Honor a recorded explicit Go when its approved scope is clear. Ask if the approval or scope is ambiguous. Preserve old notes and migrate only the active record when work resumes.
 - For a new high-impact feature in a project with an existing blueprint, open a new discovery cycle for that scope. Keep the earlier build and release decisions in a dated history section or linked record. Update the blueprint's current scope and status once the new cycle starts. An earlier feature's Go never applies to a new scope, even if the product is already live.
 
+## Select from the ten-point checklist
+
+The three sections below organize the work. Keep these ten original checks available for every idea, and choose the depth and artifacts for the project. Make a brief recommendation based on the cost of rework, reversibility, unknowns, and coordination needs. Tell the user which checks deserve attention and why. They can ask for a full review or for more depth on any check. A simple idea can combine related checks in one conversation or note. Defer a check when it cannot change the current decision, and say when it matters again if the risk is material. Revisit the selection when the scope or evidence changes.
+
+| Check | Use it to decide |
+|---|---|
+| 0. Intake and finish line | What does success look like, and how will we know? |
+| 1. Problem and user | Who has the problem, and what do they do today? |
+| 2. Research | Which alternatives, constraints, and current facts could change the choice? |
+| 3. Working Backwards | Would a short customer-facing promise or PRFAQ clarify what users gain? |
+| 4. Four risks | Which of value, usability, feasibility, and business viability needs evidence now? |
+| 5. Pre-mortem | Which plausible failure would materially change scope, safeguards, or timing? |
+| 6. Scope | What must the first version deliver, and what can wait? |
+| 7. Design | Which user flows or states need a sketch, prototype, or user test? |
+| 8. Technical and build plan | Which technical choices, dependencies, and milestones need agreement before building? |
+| 9. Go, Pivot, or Kill | Do the evidence and scope support an explicit build decision? |
+
+Always capture the user, problem, success criterion, pivotal risk evidence when applicable, first scope, and explicit build decision. The handoff and release requirements below still apply. A simple offline multiple-choice game might need a brief user and outcome statement, a test with a handful of questions, and a small build scope. For a multiplayer version with accounts or prizes, deepen alternative research, design, feasibility, and the pre-mortem where they can change the decision.
+
 ## 1. Understand
 
 - State the user, their current workaround, the problem and its cost or frequency, and a measurable outcome. Separate observed evidence from assumptions. Link dated sources for current external claims and label limitations. A competitor page can confirm an offering. Adoption and willingness to switch need their own evidence.
