@@ -8,7 +8,7 @@ Paste this into the agent you already use:
 
 > Install or load idea-to-production for me from https://github.com/YoussTech-Gn/idea-to-production. Follow INSTALL.md and tell me when I can use it.
 
-Your agent checks what it can do in its current environment, on your computer or in the cloud. It installs the skill when supported or loads it for the current chat if it can read the files. The repository is private. If the agent cannot open it, use your platform's GitHub connection or give it a copy you have permission to share. [Installation guide](INSTALL.md)
+Your agent checks what it can do in its current environment, on your computer or in the cloud. It installs the skill when supported or loads it for the current chat if it can read the files. The repository is public. If the agent cannot open it, use your platform's GitHub connection or download the repository and provide a local copy. [Installation guide](INSTALL.md)
 
 ## How it works
 
