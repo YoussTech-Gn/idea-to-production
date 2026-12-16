@@ -4,7 +4,7 @@ Use these instructions when the user asks you to install the skill. You are the 
 
 ## 1. Get the skill
 
-Read the [private repository](https://github.com/YoussTech-Gn/idea-to-production) using the GitHub connection or checkout already available to your environment. Verify access before changing settings. If access is missing, ask the user to grant it through the platform's normal connection or provide an authorized copy that includes `SKILL.md` and `references/`. A link alone does not grant access. Never ask for credentials in chat or change the repository's visibility.
+Read the [public repository](https://github.com/YoussTech-Gn/idea-to-production) using the browser, GitHub connection, or checkout already available to your environment. Verify access before changing settings. If access is missing, ask the user to grant it through the platform's normal connection or provide an authorized copy that includes `SKILL.md` and `references/`. A link alone does not grant access. Never ask for credentials in chat or change the repository's visibility.
 
 ## 2. Use the lightest supported way to load it
 
