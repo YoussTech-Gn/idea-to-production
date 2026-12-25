@@ -24,11 +24,21 @@ Once it is loaded, try this:
 
 > Use idea-to-production. I want to make a multiple-choice quiz game.
 
-It might ask who will play, then suggest trying one round with a few people. If the round works, it helps you decide what to build first. If people lose interest, you can change the idea before building the rest.
+Other ways to start:
+
+> Use idea-to-production to test whether this app idea is worth building.
+
+> Use idea-to-production to resume my project from docs/blueprint.md.
+
+For the quiz game, it might ask who will play, then suggest trying one round with a few people. If the round works, it helps you decide what to build first. If people lose interest, you can change the idea before building the rest.
 
 For a project that moves forward, the decision record lives in `docs/blueprint.md`. Add linked evidence, decisions, and tasks where they help the team work. The Markdown notes can also be opened as an Obsidian vault. A solo developer can approve a handoff from one agent. Teams can coordinate tasks through shared Git state or a board.
 
 The [method notes](references/method-and-sources.md) explain how company practices informed this design and where their lessons stop transferring.
+
+## What it runs and sends
+
+It is Markdown instructions only. It has no scripts, installs nothing and collects no data. Your agent does the work with the tools and permissions you give it.
 
 ## License and ownership
 

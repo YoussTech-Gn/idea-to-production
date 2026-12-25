@@ -1,0 +1,16 @@
+{
+  "name": "idea-to-production",
+  "displayName": "Idea to Production",
+  "version": "1.0.0",
+  "description": "Take a new app, product or big feature from a rough idea to an evidence-based build decision, then to a checked release.",
+  "author": {
+    "name": "YoussTech",
+    "url": "https://github.com/YoussTech-Gn"
+  },
+  "homepage": "https://github.com/YoussTech-Gn/idea-to-production",
+  "repository": "https://github.com/YoussTech-Gn/idea-to-production",
+  "supportUrl": "https://github.com/YoussTech-Gn/idea-to-production/issues",
+  "license": "LicenseRef-MIT-Commons-Clause",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["product", "planning", "discovery", "validation", "mvp", "blueprint", "release"]
+}
